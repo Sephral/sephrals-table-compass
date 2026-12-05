@@ -16,6 +16,7 @@ import {
   sampleSpotlight, sampleView
 } from "./sample-data.mjs";
 import {publicState} from "./state.mjs";
+import {tipListHtml} from "./tips.mjs";
 import {closeSample, markSample, openSampleHtml, sampleActions, sampleId} from "./samples.mjs";
 
 /** Free texts of the sample table (feedback, lines and veils), in the language of the user. */
@@ -239,6 +240,8 @@ export function sampleWindows() {
     entry("gmCompass", "gm", gmWindow("gmCompass", {}, {panel: "compass"})),
     entry("gmHistory", "gm", gmWindow("gmHistory", {}, {panel: "history"})),
     entry("gmSpotlight", "gm", gmWindow("gmSpotlight", {}, {panel: "spotlight"})),
+    entry("tips", "gm", () => openSampleHtml({moduleId: MODULE_ID, id: "tips", title: t("STC.Sample.label.tips"), width: 460,
+      body: () => tipListHtml(MODULE_ID)})),
     entry("playerNow", "player", playerWindow("playerNow", "now", "STC.XCard.sent", {waiting: true})),
     entry("playerNoGM", "player", playerWindow("playerNoGM", "now", "STC.Player.queued", {gm: false, answeredRound: true})),
     entry("playerMood", "player", playerWindow("playerMood", "mood", "STC.Player.sent")),

@@ -15,6 +15,7 @@ import {
   acknowledgeXCard, clearSignal, closeRound, fulfillWish, history, markSpot, newSession, spotlightView, startPoll,
   startRound, toggleSoon, view
 } from "./tracker.mjs";
+import {renderTip, tipUsed} from "./tips.mjs";
 import {countFeature, markUsed} from "./usage.mjs";
 
 /** Usage counters of the middle panel views; the scales are the default view and count nothing. */
@@ -153,6 +154,7 @@ export class CompassWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender(context, options);
     this.element.dataset.stcTheme = setting("theme");
+    renderTip(this.element.querySelector(".window-content"), MODULE_ID, {app: this});
   }
 
   /** @override */
@@ -277,6 +279,7 @@ export class CompassWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   static #onView(event, target) {
     const feature = PANEL_FEATURES[target.dataset.view];
     if ( feature && (target.dataset.view !== this.panel) && !this.src ) countFeature(MODULE_ID, feature);
+    if ( (target.dataset.view === "history") && !this.src ) tipUsed(MODULE_ID, "historyPanel");
     this.panel = target.dataset.view;
     this.render();
   }
@@ -333,26 +336,33 @@ export class CompassWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       window: {title: t("STC.GM.newSession")},
       content: `<p>${t("STC.GM.newSessionConfirm")}</p>`
     });
-    if ( ok ) await newSession();
+    if ( ok ) {
+      await newSession();
+      tipUsed(MODULE_ID, "newSession");
+    }
   }
 
   static async #onLastResults() {
     const {openResults} = await import("./results-app.mjs");
     countFeature(MODULE_ID, "pastResults");
+    tipUsed(MODULE_ID, "pastResults");
     openResults();
   }
 
   static async #onOpenLines() {
     const {openLines} = await import("./lines-app.mjs");
+    tipUsed(MODULE_ID, "linesWindow");
     openLines();
   }
 
   static #onSpotMark(event, target) {
     markSpot(target.dataset.id);
+    tipUsed(MODULE_ID, "spotlightMark");
   }
 
   static async #onOpenSettings() {
     const {openChoices} = await import("./choices-app.mjs");
+    tipUsed(MODULE_ID, "tableChoices");
     openChoices();
   }
 }

@@ -96,6 +96,10 @@ All options are in *Game Settings → Configure Settings → Sephral’s Table C
 | Self test | Checks the socket, the GM, the storage and the texts |
 | Save debug file | One file for bug reports about all of Sephral’s modules (GM). See [Debug file](#debug-file) |
 
+## Tips
+
+The GM window shows one quiet tip at a time about a feature you have not used yet (*Did you know?*), with *Show me*, *Next tip*, *Hide this tip* and *No tips*. Tips are kept in the browser per world. The client setting *Show tips* switches them off. The players' compass shows none. The sample windows list all tips.
+
 ## Debug file
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message. It holds the versions of Foundry, the system and the active modules, the settings of the modules and what they recorded, for Table Compass only counts: the session, a running scene check or feedback round, how many signals, votes and answers the active GM holds, whether the spotlight view is on and how many entries the shared list of lines and veils has. No votes, tokens, wishes or ratings of a player go into it, and the history and results of the feedback rounds, the spotlight and the lines and veils stay out. Macros call `game.modules.get("sephrals-table-compass").api.saveDebugFile()`.

@@ -2,7 +2,9 @@ import {MODULE_ID, TESTED_VERSIONS, isShown, t} from "./config.mjs";
 import {openChoices} from "./choices-app.mjs";
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
+import {compassTips} from "./compass-tips.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTips} from "./tips.mjs";
 import {openFeedback, syncFeedback} from "./feedback-app.mjs";
 import {openCompass, refreshCompass, showOrb} from "./gm-app.mjs";
 import {applyModuleLanguage} from "./language.mjs";
@@ -31,6 +33,7 @@ let lastLinesCall = 0;
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, compassTips({spotlightOn: () => game.settings.get(MODULE_ID, "spotlight")}));
   registerSettings({
     language: value => changeLanguage(value, redraw),
     redraw,

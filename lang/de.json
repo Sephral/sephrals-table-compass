@@ -449,7 +449,8 @@
         "linesFull": "Spieler: Liste voll",
         "linesInvalid": "Spieler: Text abgelehnt",
         "linesGM": "SL: gemeinsame Liste und Aufruf",
-        "newSession": "Neue Sitzung beginnen"
+        "newSession": "Neue Sitzung beginnen",
+        "tips": "Tipps (Wusstest du?)"
       },
       "text": {
         "rose1": "Aris letzter Stand in der Höhle war unvergesslich.",
@@ -460,6 +461,14 @@
         "linePets": "Leid von Haustieren",
         "veilRomance": "Liebesszenen"
       }
+    },
+    "Tips": {
+      "spotlight": "Die Ansicht „Wer war dran“ zeigt, wer zuletzt zum Zug kam. Ein Klick markiert einen Spieler als gerade dran.",
+      "lines": "„Lines und Veils“ im Fenstermenü öffnet eine anonyme Liste, was nie oder nur hinter den Kulissen vorkommt.",
+      "results": "„Feedbackrunden“ im Fenstermenü zeigt die Ergebnisse früherer Runden noch einmal.",
+      "choices": "„Achsen, Signale und Wünsche“ im Fenstermenü legt fest, was der Kompass der Spieler an deinem Tisch anbietet.",
+      "history": "Die Ansicht „Verlauf“ zeichnet nach, wie sich jede Waage im Lauf des Abends bewegt hat.",
+      "newSession": "„Neue Sitzung“ im Fenstermenü beginnt Stimmen und Verlauf von vorn. Frühere Ergebnisse bleiben."
     }
   }
 }

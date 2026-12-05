@@ -449,7 +449,8 @@
         "linesFull": "Player: list full",
         "linesInvalid": "Player: text refused",
         "linesGM": "GM: shared list and call",
-        "newSession": "Start a new session"
+        "newSession": "Start a new session",
+        "tips": "Tips (Did you know?)"
       },
       "text": {
         "rose1": "Ari's last stand in the cave was unforgettable.",
@@ -460,6 +461,14 @@
         "linePets": "Harm to pets",
         "veilRomance": "Romance scenes"
       }
+    },
+    "Tips": {
+      "spotlight": "The \"Spotlight\" view shows who had a turn lately. A click marks a player as just done.",
+      "lines": "\"Lines and veils\" in the window menu opens an anonymous list of what never or only offstage comes up.",
+      "results": "\"Feedback rounds\" in the window menu shows the results of earlier rounds again.",
+      "choices": "\"Scales, signals and wishes\" in the window menu sets what the players' compass offers at your table.",
+      "history": "The \"History\" view draws how each scale moved during the evening.",
+      "newSession": "\"New session\" in the window menu starts the votes and the history afresh. Earlier results stay."
     }
   }
 }

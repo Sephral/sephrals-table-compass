@@ -104,7 +104,7 @@ The GM window shows one quiet tip at a time about a feature you have not used ye
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message. It holds the versions of Foundry, the system and the active modules, the settings of the modules and what they recorded, for Table Compass only counts: the session, a running scene check or feedback round, how many signals, votes and answers the active GM holds, whether the spotlight view is on and how many entries the shared list of lines and veils has. No votes, tokens, wishes or ratings of a player go into it, and the history and results of the feedback rounds, the spotlight and the lines and veils stay out. Macros call `game.modules.get("sephrals-table-compass").api.saveDebugFile()`.
 
-The file contains chat text and whispers. Check it before you share it.
+It starts with a short summary and also lists where the world runs, the errors and warnings of the session from every source and the core and system settings the module depends on. The file contains chat text, whispers and error messages. Check it before you share it.
 
 ## Sephral’s Modules
 

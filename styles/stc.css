@@ -816,7 +816,10 @@
 
 .stc .window-content button.stc-face {
   --tone: var(--stc-amber);
-  flex: 1;
+  /* the longest answer keeps its one line, the others share the rest */
+  flex: 1 1 auto;
+  min-width: max-content;
+  white-space: nowrap;
   flex-direction: column;
   gap: 2px;
   min-height: 70px;

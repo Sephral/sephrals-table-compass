@@ -110,6 +110,26 @@ function changed() {
   }
 }
 
+/** Told when a player said something new. */
+const inputListeners = new Set();
+
+/** A new input waits for its batch. */
+let heard = false;
+
+/**
+ * Be told when a player says something new: with the batch, so the moment tells no more than the window does.
+ * @param {() => void} fn
+ */
+export function onPlayerInput(fn) {
+  inputListeners.add(fn);
+}
+
+/** Tell this client and the other GMs that a player said something new. */
+function announceInput() {
+  for ( const fn of inputListeners ) fn();
+  sendToUsers({type: "input"}, game.users.filter(u => u.isGM && u.active && (u !== game.user)).map(u => u.id));
+}
+
 /**
  * The history of the current session on this GM client.
  * @returns {{session: string|null, points: {t: number, axes: Record<string, number|null>}[], marks: {t: number, kind: string, value?: number}[]}}
@@ -159,7 +179,7 @@ export async function startTracking() {
     if ( poll ) await updatePublic({poll: null});
   }
   startSpotlight(spotlightChanged);
-  startLines();
+  startLines(announceInput);
   sendToUsers({type: "resync"}, onlinePlayers().map(u => u.id));
   flush();
 }
@@ -170,6 +190,7 @@ export function stopTracking() {
   tracking = false;
   clearTimeout(flushTimer);
   flushTimer = null;
+  heard = false;
   for ( const map of [live.axes, live.signals, live.wishes, live.xcards, shown.axes, shown.signals, shown.wishes] ) map.clear();
   live.poll = null;
   live.round = null;
@@ -209,6 +230,7 @@ export function receive(message) {
       mark("xcard");
       refresh();
       alertXCard();
+      announceInput();
       return;
     case "poll":
       if ( !live.poll || (live.poll.id !== clean.poll) || (time > live.poll.endsAt + 2000) ) return;
@@ -221,6 +243,9 @@ export function receive(message) {
       countRound();
       break;
   }
+  // A vote taken back or sent again after a reload is nothing new
+  const withdrawn = (clean.value === null) || (clean.on === false);
+  if ( !withdrawn && !message.resend ) heard = true;
   schedule();
 }
 
@@ -236,6 +261,10 @@ function flush() {
   flushTimer = null;
   for ( const key of ["axes", "signals", "wishes"] ) shown[key] = new Map(live[key]);
   refresh();
+  if ( heard ) {
+    heard = false;
+    announceInput();
+  }
 }
 
 /**
@@ -357,6 +386,7 @@ export async function newSession({quiet=false}={}) {
   }
   clearTimeout(flushTimer);
   flushTimer = null;
+  heard = false;
   for ( const map of [live.axes, live.signals, live.wishes, live.xcards, shown.axes, shown.signals, shown.wishes] ) map.clear();
   live.poll = null;
   live.round = null;

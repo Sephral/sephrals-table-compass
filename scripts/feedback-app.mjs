@@ -141,6 +141,12 @@ export class FeedbackForm extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 }
 
+/** Do not open the form of a round that is already running (players, at "ready"): the compass links to it. */
+export function holdFeedback() {
+  const round = publicState().round;
+  if ( round ) skipped.add(round.id);
+}
+
 /** Open or close the feedback form after a change of the public state (players only). */
 export function syncFeedback() {
   if ( game.user.isGM ) return;

@@ -12,11 +12,11 @@ Open the compass from the token controls on the left (compass icon) or with a ke
 
 When the GM starts a **scene check**, a small window asks "How was the scene?" with five faces for 30 seconds. You can change your answer until the time is up.
 
-When the GM starts the **feedback round**, a form opens: stars for the session, the pace, a table of topics (highlight, more next time, less next time) and, if the GM allows it, a rose (what was good), a thorn (what bothered you) and a bud (what you look forward to). *Send anonymously* sends it, *Change my answers* lets you change it until the GM closes the round. *Skip* closes the form. While the round runs, the compass shows a line on top which opens the form again, also after skipping.
+When the GM starts the **feedback round**, a form opens: stars for the session, the pace, a table of topics (highlight, more next time, less next time) and, if the GM allows it, a rose (what was good), a thorn (what bothered you) and a bud (what you look forward to). *Send anonymously* sends it, *Change my answers* lets you change it until the GM closes the round. *Skip* closes the form. While the round runs, the compass shows a line on top which opens the form again, also after skipping. A form or a scene check that is already running does not open again when a player reloads: the compass button brings it back.
 
 ## For the GM
 
-The GM's window starts collapsed as an orb in the top right corner. Click the orb to open the window, the dash in the title bar collapses it again. Drag the orb wherever you like. Green means calm, amber means signals or a scale far off, red means an X card.
+The GM's window does not open by itself after a reload. The compass button in the token controls opens it, and it also opens as soon as a player says something new (at once for the X card, otherwise with the next update). The dash in the title bar collapses it into an orb in the top right corner: while the orb is there, the window stays collapsed and only the orb changes. Click the orb to open the window again. Drag the orb wherever you like. Green means calm, amber means signals or a scale far off, red means an X card.
 
 * **On top:** the X card with *Seen*, then the signals with their count. A click on a signal ticks it off for everyone.
 * **The middle panel**, three views (buttons on the right):

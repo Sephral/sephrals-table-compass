@@ -48,8 +48,18 @@ let publishTimer = null;
 
 let saveTimer = null;
 
-/** Called when the shared list was published (the window of the GM redraws through the setting itself). */
-export function startLines() {
+/** A player added an entry since the last publishing. */
+let heard = false;
+
+/** Told when that entry is published. */
+let onInput = null;
+
+/**
+ * Start collecting on the active GM's client. The window of the GM redraws through the setting itself.
+ * @param {() => void} [input]  Called when a player's new entry is published
+ */
+export function startLines(input) {
+  onInput = input ?? null;
   const saved = game.settings.get(MODULE_ID, "lvTokens");
   tokens = new Map(Object.entries((saved && (typeof saved === "object")) ? saved : {}));
   staged = sharedItems().filter(i => !i.gm);
@@ -61,6 +71,7 @@ export function stopLines() {
   clearTimeout(saveTimer);
   publishTimer = null;
   saveTimer = null;
+  heard = false;
   tokens = new Map();
   staged = null;
 }
@@ -85,6 +96,10 @@ function compose() {
 async function publish() {
   publishTimer = null;
   if ( !staged ) return;
+  if ( heard ) {
+    heard = false;
+    onInput?.();
+  }
   const items = compose();
   if ( JSON.stringify(items) === JSON.stringify(sharedItems()) ) return;
   await game.settings.set(MODULE_ID, "lv", {items});
@@ -109,6 +124,7 @@ export function receiveLines(message) {
   if ( clean.on ) {
     tokens.set(clean.token, key);
     staged = withItem(staged, clean.item);
+    if ( !message.resend ) heard = true;
   }
   else {
     tokens.delete(clean.token);

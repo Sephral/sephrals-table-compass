@@ -24,7 +24,7 @@
 
 1. Enable the module.
 2. Players open the compass from the token controls and say what they feel, whenever they feel it.
-3. The GM keeps the small window or the orb in a corner and starts the feedback round at the end of the session.
+3. The GM's window opens as soon as a player says something. The GM keeps it or the orb in a corner and starts the feedback round at the end of the session.
 
 ## Good to know
 

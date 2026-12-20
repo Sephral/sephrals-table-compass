@@ -115,3 +115,14 @@ test("a new session starts the player's state fresh, kept per world and user", (
   assert.deepEqual([state.axes, state.signals, state.wishes], [{}, {}, {}]);
   assert.deepEqual([...storage.keys()], [`sephrals-table-compass.test.${users.p1.id}`]);
 });
+
+test("what is sent again says so, an X card the GM has not seen does not", () => {
+  player.vote("pace", 1);
+  player.showXCard();
+  const from = sent.length;
+  player.resendAll();
+  mock.timers.tick(8000);
+  const messages = sent.slice(from).map(m => m.message);
+  assert.ok(messages.filter(m => m.type !== "xcard").every(m => m.resend === true));
+  assert.equal(messages.find(m => m.type === "xcard").resend, undefined);
+});

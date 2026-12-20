@@ -219,3 +219,25 @@ test("messages for an unknown scene check or round, and broken ones, are dropped
   await tick(0);
   assert.equal(JSON.stringify(tracker.debugState()), before);
 });
+
+test("a new input of a player is announced with its batch, withdrawn and repeated votes are not", async () => {
+  let heard = 0;
+  tracker.onPlayerInput(() => heard++);
+  values.set("updateDelay", "short");
+  const vote = token();
+  const from = sent.length;
+  tracker.receive({type: "axis", token: vote, id: "pace", value: 1});
+  // Not at once: the moment would tell who just clicked
+  assert.equal(heard, 0);
+  await tick(45000);
+  assert.equal(heard, 1);
+  assert.deepEqual(sentOf("input", from).map(m => m.to), [[users.assistant.id]]);
+  tracker.receive({type: "axis", token: vote, id: "pace", value: null});
+  tracker.receive({type: "axis", token: token(), id: "pace", value: 1, resend: true});
+  tracker.receive({type: "signal", token: token(), id: "pause", on: false});
+  await tick(45000);
+  assert.equal(heard, 1);
+  values.set("updateDelay", "off");
+  tracker.receive({type: "xcard", token: token()});
+  assert.equal(heard, 2);
+});

@@ -241,5 +241,6 @@ export function resendAll() {
   const round = publicState().round;
   const sent = round ? state.rounds[round.id] : null;
   if ( sent ) messages.push({type: "feedback", token: sent.token, round: round.id, answers: sent.answers});
-  for ( const message of messages ) setTimeout(() => sendToGM(message), Math.random() * 8000);
+  // Marked as sent again: nothing new was said, so the GM's window stays closed
+  for ( const message of messages ) setTimeout(() => sendToGM({...message, resend: true}), Math.random() * 8000);
 }

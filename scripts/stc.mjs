@@ -5,15 +5,15 @@ import {saveDebugFile} from "./debug-file.mjs";
 import {compassTips} from "./compass-tips.mjs";
 import {registerHubModule} from "./hub.mjs";
 import {registerTips} from "./tips.mjs";
-import {openFeedback, syncFeedback} from "./feedback-app.mjs";
-import {openCompass, refreshCompass, showOrb} from "./gm-app.mjs";
+import {holdFeedback, openFeedback, syncFeedback} from "./feedback-app.mjs";
+import {openCompass, refreshCompass, revealCompass} from "./gm-app.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {openLines, refreshLines} from "./lines-app.mjs";
 import {sharedItems} from "./lines.mjs";
 import {registerSocket} from "./net.mjs";
 import {myState, onMineChange, resendAll} from "./player.mjs";
 import {openPlayerCompass, refreshPlayerCompass} from "./player-app.mjs";
-import {syncPoll} from "./poll-app.mjs";
+import {holdPoll, releasePoll, syncPoll} from "./poll-app.mjs";
 import {openResults} from "./results-app.mjs";
 import {sampleWindows} from "./sample-windows.mjs";
 import {noticeNewVersions, runSelfTest} from "./selftest.mjs";
@@ -121,6 +121,7 @@ Hooks.once("ready", async () => {
   await languageReady;
   registerSocket({fromPlayer: tracker.receive, fromGM: onGMMessage});
   tracker.onViewChange(refreshCompass);
+  tracker.onPlayerInput(revealCompass);
   onMineChange(refreshPlayerCompass);
   lastXAck = publicState().xAck ?? 0;
   lastLinesCall = publicState().lvCall ?? 0;
@@ -128,14 +129,12 @@ Hooks.once("ready", async () => {
   if ( game.user.isGM ) {
     if ( game.user.isActiveGM ) await tracker.startTracking();
     else game.socket.emit(`module.${MODULE_ID}`, {type: "snapshot-request"}, {recipients: [game.users.activeGM?.id].filter(Boolean)});
-    const mode = game.settings.get(MODULE_ID, "gmView");
-    if ( mode === "window" ) openCompass();
-    else if ( mode === "orb" ) showOrb();
   }
   else {
     if ( game.users.activeGM ) resendAll();
-    syncPoll();
-    syncFeedback();
+    // Nothing opens by itself after a reload, also not what is already running
+    holdPoll();
+    holdFeedback();
   }
   noticeNewVersions();
 });
@@ -145,7 +144,9 @@ Hooks.once("ready", async () => {
  * @returns {Promise<ApplicationV2>}
  */
 function open() {
-  return game.user.isGM ? openCompass() : openPlayerCompass();
+  if ( game.user.isGM ) return openCompass();
+  releasePoll();
+  return openPlayerCompass();
 }
 
 /** Redraw every window of the module. */
@@ -193,6 +194,7 @@ function onGMMessage(message) {
     if ( game.user.isActiveGM ) tracker.refresh();
   }
   else if ( message.type === "action" ) tracker.runAction(message);
+  else if ( message.type === "input" ) revealCompass();
   else tracker.receiveFromGM(message);
 }
 

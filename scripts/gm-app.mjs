@@ -385,6 +385,18 @@ export async function openCompass() {
   return app;
 }
 
+/** The window on its way to the screen. */
+let revealing = null;
+
+/** A player said something: the window opens, unless the GM already has it or the orb on screen. */
+export async function revealCompass() {
+  if ( !game.user.isGM || document.getElementById("stc-orb") ) return;
+  const app = foundry.applications.instances.get(CompassWindow.DEFAULT_OPTIONS.id);
+  if ( isShown(app) ) return;
+  revealing ??= (app ?? new CompassWindow()).render({force: true}).finally(() => revealing = null);
+  await revealing;
+}
+
 /** Redraw the GM's window and the orb. */
 export function refreshCompass() {
   const app = foundry.applications.instances.get(CompassWindow.DEFAULT_OPTIONS.id);

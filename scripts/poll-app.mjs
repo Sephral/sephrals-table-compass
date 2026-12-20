@@ -114,12 +114,26 @@ function secondsLeft(poll) {
   return Math.max(Math.ceil((total - (Date.now() - seen.get(poll.id))) / 1000), 0);
 }
 
+/** A scene check that was running when this client loaded: it waits for the button. */
+let held = null;
+
+/** Do not open the scene check that is already running (players, at "ready"). */
+export function holdPoll() {
+  held = publicState().poll?.id ?? null;
+}
+
+/** The player pressed the button: a held scene check opens now. */
+export function releasePoll() {
+  held = null;
+  syncPoll();
+}
+
 /** Open or close the scene check after a change of the public state (players only). */
 export function syncPoll() {
   if ( game.user.isGM ) return;
   const poll = publicState().poll;
   const app = foundry.applications.instances.get(ScenePoll.DEFAULT_OPTIONS.id);
-  if ( poll && (secondsLeft(poll) > 0) ) {
+  if ( poll && (poll.id !== held) && (secondsLeft(poll) > 0) ) {
     if ( !isShown(app) ) (app ?? new ScenePoll()).render({force: true});
   }
   else if ( isShown(app) ) app.close();

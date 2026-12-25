@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  activeEntries, batchDelay, cleanAnswers, cleanMessage, compassCorners, countIds, makeToken, shuffle, sparkline,
+  activeEntries, batchDelay, cleanAnswers, cleanMessage, compassCorners, countIds, makeToken, orbSpot, shuffle, sparkline,
   summarizeAxis, summarizeFeedback, summarizePoll
 } from "../scripts/rules.mjs";
 
@@ -72,6 +72,20 @@ test("a history line leaves out gaps and points outside the time span", () => {
   const box = {from: 0, to: 100, width: 200, height: 100};
   const line = sparkline([{t: 0, v: 0}, {t: 50, v: null}, {t: 100, v: 2.2}, {t: 150, v: 1}], box);
   assert.equal(line, "0,50 200,0");
+});
+
+test("the orb stays in the window and off the sidebar", () => {
+  const screen = {width: 1920, height: 1080};
+  const open = {left: 1572, top: 0, right: 1920, bottom: 1080};
+  const closed = {left: 1872, top: 0, right: 1920, bottom: 584};
+  assert.deepEqual(orbSpot({left: 700, top: 300}, screen, open), {left: 700, top: 300}, "a free place stays");
+  assert.deepEqual(orbSpot({left: 1544, top: 12}, screen, open), {left: 1516, top: 12}, "beside the open sidebar");
+  assert.deepEqual(orbSpot({left: 1600, top: 100}, screen, closed), {left: 1600, top: 100}, "the closed sidebar leaves the place free");
+  assert.deepEqual(orbSpot({left: 1880, top: 100}, screen, closed), {left: 1816, top: 100});
+  assert.deepEqual(orbSpot({left: 1678, top: 128}, screen, open), {left: 1516, top: 128}, "not over the chat");
+  assert.deepEqual(orbSpot({left: 1870, top: 700}, screen, closed), {left: 1870, top: 700}, "below the tabs is free");
+  assert.deepEqual(orbSpot({left: 1800, top: 1000}, {width: 1280, height: 720}), {left: 1236, top: 676}, "back into a smaller window");
+  assert.deepEqual(orbSpot({left: 10, top: 10}, screen, {left: 0, top: 0, right: 0, bottom: 0}), {left: 10, top: 10}, "no tabs on screen");
 });
 
 test("the scene check counts the faces and shows from the minimum on", () => {

@@ -119,6 +119,26 @@ export function batchDelay(mode, rng=Math.random) {
 /*  Drawings                                    */
 /* -------------------------------------------- */
 
+/** Edge length of the GM's orb and the gap it keeps to the sidebar, in pixels. */
+export const ORB_SIZE = 44;
+const ORB_GAP = 12;
+
+/**
+ * Where the orb stands: inside the window and never over the sidebar.
+ * @param {{left: number, top: number}} wish                    Where the GM left it, or its usual place
+ * @param {{width: number, height: number}} screen
+ * @param {{left: number, top: number, right: number, bottom: number}|null} [sidebar]   What is open of it
+ * @returns {{left: number, top: number}}
+ */
+export function orbSpot(wish, screen, sidebar=null) {
+  const inside = (value, room) => Math.min(Math.max(value, 0), Math.max(room - ORB_SIZE, 0));
+  const spot = {left: inside(wish.left, screen.width), top: inside(wish.top, screen.height)};
+  const covers = sidebar && (sidebar.right > sidebar.left) && (spot.left < sidebar.right) && (spot.left + ORB_SIZE > sidebar.left)
+    && (spot.top < sidebar.bottom) && (spot.top + ORB_SIZE > sidebar.top);
+  if ( covers ) spot.left = inside(sidebar.left - ORB_SIZE - ORB_GAP, screen.width);
+  return spot;
+}
+
 /**
  * The corners of the compass rose. Each spoke points where the table wants more: a scale whose votes say "too
  * little" pushes its corner outwards, "too much" pulls it in. The middle ring is "fine".

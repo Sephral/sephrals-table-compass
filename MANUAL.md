@@ -16,7 +16,7 @@ When the GM starts the **feedback round**, a form opens: stars for the session, 
 
 ## For the GM
 
-The GM's window does not open by itself after a reload. The compass button in the token controls opens it, and it also opens as soon as a player says something new (at once for the X card, otherwise with the next update). The dash in the title bar collapses it into an orb in the top right corner: while the orb is there, the window stays collapsed and only the orb changes. Click the orb to open the window again. Drag the orb wherever you like. Green means calm, amber means signals or a scale far off, red means an X card.
+The GM's window does not open by itself after a reload. The compass button in the token controls opens it, and it also opens as soon as a player says something new (at once for the X card, otherwise with the next update). The dash in the title bar collapses it into an orb left of the sidebar: while the orb is there, the window stays collapsed and only the orb changes. Click the orb to open the window again. Drag the orb wherever you like, it only moves aside where it would cover the sidebar. Green means calm, amber means signals or a scale far off, red means an X card.
 
 * **On top:** the X card with *Seen*, then the signals with their count. A click on a signal ticks it off for everyone.
 * **The middle panel**, three views (buttons on the right):

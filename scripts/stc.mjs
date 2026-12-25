@@ -6,7 +6,7 @@ import {compassTips} from "./compass-tips.mjs";
 import {registerHubModule} from "./hub.mjs";
 import {registerTips} from "./tips.mjs";
 import {holdFeedback, openFeedback, syncFeedback} from "./feedback-app.mjs";
-import {openCompass, refreshCompass, revealCompass} from "./gm-app.mjs";
+import {onCollapseSidebar, openCompass, placeOrb, refreshCompass, revealCompass} from "./gm-app.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {openLines, refreshLines} from "./lines-app.mjs";
 import {sharedItems} from "./lines.mjs";
@@ -126,6 +126,10 @@ Hooks.once("ready", async () => {
   lastXAck = publicState().xAck ?? 0;
   lastLinesCall = publicState().lvCall ?? 0;
   Hooks.on("userConnected", onUserConnected);
+  if ( game.user.isGM ) {
+    Hooks.on("collapseSidebar", onCollapseSidebar);
+    window.addEventListener("resize", foundry.utils.debounce(placeOrb, 150));
+  }
   if ( game.user.isGM ) {
     if ( game.user.isActiveGM ) await tracker.startTracking();
     else game.socket.emit(`module.${MODULE_ID}`, {type: "snapshot-request"}, {recipients: [game.users.activeGM?.id].filter(Boolean)});

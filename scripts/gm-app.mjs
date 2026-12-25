@@ -8,7 +8,7 @@ const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
 
 import {ICONS} from "./catalog.mjs";
 import {MODULE_ID, TEMPLATES, addSettingsGear, decimal, isShown, locale, setting, t} from "./config.mjs";
-import {compassCorners, sparkline} from "./rules.mjs";
+import {compassCorners, orbSpot, sparkline} from "./rules.mjs";
 import {agePhrase} from "./spotlight-rules.mjs";
 import {publicState} from "./state.mjs";
 import {
@@ -428,15 +428,38 @@ export function showOrb() {
     orb.setAttribute("aria-label", t("STC.GM.open"));
     orb.dataset.tooltip = t("STC.GM.open");
     orb.innerHTML = '<span class="stc-orb-count"></span>';
-    const position = game.settings.get(MODULE_ID, "orbPosition");
-    if ( position?.left !== undefined ) {
-      orb.style.left = `${position.left}px`;
-      orb.style.top = `${position.top}px`;
-    }
     makeDraggable(orb);
     document.body.append(orb);
+    placeOrb();
   }
   updateOrb();
+}
+
+/**
+ * Put the orb where the GM left it, or at its usual place left of the sidebar. It moves aside where it would cover
+ * the open sidebar or its tabs, and back into the window when that has become smaller.
+ */
+export function placeOrb() {
+  const orb = document.getElementById("stc-orb");
+  if ( !orb ) return;
+  const saved = game.settings.get(MODULE_ID, "orbPosition");
+  const moved = saved?.left !== undefined;
+  Object.assign(orb.style, {left: moved ? `${saved.left}px` : "", top: moved ? `${saved.top}px` : "",
+    right: moved ? "auto" : "", bottom: moved ? "auto" : ""});
+  // offsetLeft and offsetTop leave out the breathing of the orb
+  const wish = {left: orb.offsetLeft, top: orb.offsetTop};
+  const sidebar = document.getElementById(ui.sidebar?.expanded ? "sidebar" : "sidebar-tabs")?.getBoundingClientRect();
+  const spot = orbSpot(wish, {width: window.innerWidth, height: window.innerHeight}, sidebar);
+  if ( (spot.left === wish.left) && (spot.top === wish.top) ) return;
+  Object.assign(orb.style, {left: `${spot.left}px`, top: `${spot.top}px`, right: "auto", bottom: "auto"});
+}
+
+/** The sidebar opened or closed: the orb takes its place once the tabs stand still. */
+export async function onCollapseSidebar() {
+  if ( !document.getElementById("stc-orb") ) return;
+  const moves = document.getElementById("sidebar")?.getAnimations({subtree: true}) ?? [];
+  await Promise.allSettled(moves.filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished));
+  placeOrb();
 }
 
 /** Remove the orb. */
@@ -475,14 +498,15 @@ function makeDraggable(orb) {
     orb.style.right = "auto";
     orb.style.bottom = "auto";
   });
-  orb.addEventListener("pointerup", event => {
+  orb.addEventListener("pointerup", async event => {
     const moved = start?.moved;
     start = null;
     orb.releasePointerCapture(event.pointerId);
     if ( moved ) {
       const left = Math.round(parseFloat(orb.style.left));
       const top = Math.round(parseFloat(orb.style.top));
-      game.settings.set(MODULE_ID, "orbPosition", {left, top});
+      await game.settings.set(MODULE_ID, "orbPosition", {left, top});
+      placeOrb();
     }
     else openCompass();
   });

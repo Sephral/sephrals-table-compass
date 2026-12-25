@@ -173,6 +173,10 @@
   font-size: 11px;
 }
 
+.stc .stc-axes-empty {
+  margin-top: 8px;
+}
+
 .stc .stc-online {
   text-align: right;
 }
@@ -483,12 +487,12 @@
   font-size: 9px;
 }
 
-/* GM window: wishes */
+/* GM window: wishes, in a second line where the names are long */
 .stc .stc-wishes {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  overflow: hidden;
   font-size: 11px;
 }
 
@@ -555,7 +559,8 @@
 #stc-orb {
   position: fixed;
   top: 12px;
-  right: calc(var(--sidebar-width, 300px) + 32px);
+  /* left of the tabs of the open sidebar, which stand 48px beside its content */
+  right: calc(var(--sidebar-width, 300px) + 68px);
   z-index: 100;
   width: 44px;
   height: 44px;
@@ -1053,7 +1058,7 @@
 }
 
 .stc .stc-bar-label.wide {
-  width: 96px;
+  width: 108px;
   color: var(--stc-ink);
 }
 
@@ -1113,7 +1118,7 @@
 
 .stc .stc-diverge {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) 108px minmax(0, 1fr);
   align-items: center;
   gap: 4px;
   font-size: 12px;
@@ -1140,6 +1145,10 @@
 
 .stc .stc-diverge-label {
   text-align: center;
+}
+
+.stc h3 > small {
+  display: inline-block;
 }
 
 .stc .stc-quote {

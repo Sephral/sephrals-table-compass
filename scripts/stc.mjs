@@ -10,6 +10,7 @@ import {onCollapseSidebar, openCompass, placeOrb, refreshCompass, revealCompass}
 import {applyModuleLanguage} from "./language.mjs";
 import {openLines, refreshLines} from "./lines-app.mjs";
 import {sharedItems} from "./lines.mjs";
+import {registerTools} from "./menu.mjs";
 import {registerSocket} from "./net.mjs";
 import {myState, onMineChange, resendAll} from "./player.mjs";
 import {openPlayerCompass, refreshPlayerCompass} from "./player-app.mjs";
@@ -34,6 +35,7 @@ let lastLinesCall = 0;
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
   registerTips(MODULE_ID, compassTips({spotlightOn: () => game.settings.get(MODULE_ID, "spotlight")}));
+  registerTools(MODULE_ID, {tools: [{control: TOOL, category: "table", order: 20, pin: "player"}]});
   registerSettings({
     language: value => changeLanguage(value, redraw),
     redraw,
